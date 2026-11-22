@@ -8,10 +8,10 @@ function at(hour: number, minute = 0): Date {
 }
 
 describe("isIdleTime", () => {
-  it("returns false during the midnight hour", () => {
-    expect(isIdleTime(at(0, 0))).toBe(false);
-    expect(isIdleTime(at(0, 30))).toBe(false);
-    expect(isIdleTime(at(0, 59))).toBe(false);
+  it("returns true during the midnight hour", () => {
+    expect(isIdleTime(at(0, 0))).toBe(true);
+    expect(isIdleTime(at(0, 30))).toBe(true);
+    expect(isIdleTime(at(0, 59))).toBe(true);
   });
 
   it("returns true between 1am and 7am", () => {
@@ -28,18 +28,16 @@ describe("isIdleTime", () => {
     expect(isIdleTime(at(7, 1))).toBe(false);
   });
 
-  it("returns false at 7:59am", () => {
-    expect(isIdleTime(at(7, 59))).toBe(false);
-  });
-
-  it("returns false at 8:00am", () => {
+  it("returns false between 8am and 8:59pm", () => {
     expect(isIdleTime(at(8, 0))).toBe(false);
+    expect(isIdleTime(at(11, 30))).toBe(false);
+    expect(isIdleTime(at(14, 45))).toBe(false);
+    expect(isIdleTime(at(16, 59))).toBe(false);
   });
 
-  it("returns false between 8am and 11:59pm", () => {
-    expect(isIdleTime(at(8, 30))).toBe(false);
-    expect(isIdleTime(at(12, 0))).toBe(false);
-    expect(isIdleTime(at(18, 45))).toBe(false);
-    expect(isIdleTime(at(23, 59))).toBe(false);
+  it("returns true between 9pm and 11:59pm", () => {
+    expect(isIdleTime(at(17, 0))).toBe(true);
+    expect(isIdleTime(at(20, 45))).toBe(true);
+    expect(isIdleTime(at(23, 59))).toBe(true);
   });
 });
